@@ -1,0 +1,15 @@
+{
+  "short_name": "SocialSphere",
+  "name": "SocialSphere",
+  "icons": [
+    {
+      "src": "mark.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#6845ed",
+  "background_color": "#ffffff"
+}

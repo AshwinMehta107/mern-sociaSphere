@@ -1,0 +1,180 @@
+.ss-page, .ss-panel {
+  --paper:#fff; --ink:#101014; --soft:#f4f2f3; --muted:#717b90; --blue:#e0ecff;
+  --cream:#fff5de; --pink:#ff84a5; --mint:#e1f6ef; --line:#17182720;
+  color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; font-size:14px;
+}
+.ss-page.dark,.ss-panel.dark {
+  --paper:#1b1a24; --ink:#f8f8fe; --soft:#302e3a; --muted:#b4b4ca; --blue:#293755;
+  --cream:#403527; --mint:#1d403a; --line:#ffffff30;
+}
+.ss-page {
+  min-height:100vh; padding:clamp(20px,5.6vw,90px) 4vw;
+  background:radial-gradient(ellipse at 90% 25%,#c3d9ec,transparent 52%),
+    radial-gradient(ellipse at 48% 80%,#d9c8bf,transparent 65%),linear-gradient(125deg,#746e81,#b0abb4 55%,#9daec9);
+  background-attachment:fixed;
+}
+.ss-page.dark { background:linear-gradient(130deg,#343047,#505a70); }
+.ss-shell {
+  position:relative;
+  max-width:1280px; margin:auto; padding:clamp(22px,2.4vw,34px); background:var(--paper);
+  display:grid; grid-template-columns:minmax(185px,1fr) minmax(0,2.9fr) minmax(205px,1fr);
+  gap:clamp(20px,3.1vw,46px); border-radius:46px; align-items:start;
+  box-shadow:0 42px 60px -30px #20223691;
+}
+:is(.ss-page,.ss-panel) :where(button:not(.MuiButtonBase-root),a) {
+  color:inherit; font:inherit; font-weight:600; text-decoration:none; border:0; padding:0;
+  background:none; display:inline-flex; align-items:center; gap:8px; cursor:pointer; transition:background .16s,opacity .16s,transform .16s;
+}
+:is(.ss-page,.ss-panel) :is(button,a):hover { opacity:.78 }
+:is(.ss-page,.ss-panel) button:disabled { cursor:default; opacity:.55 }
+.ss-page :is(h1,h2) { margin:0; font-size:23px; letter-spacing:-.75px; font-weight:800; line-height:1.24 }
+.ss-page h2 { margin-bottom:20px }
+.ss-page small { font-size:13px; color:var(--muted); font-weight:400; display:block }
+.ss-left,.ss-right { position:sticky; top:20px; min-width:0; display:flex; flex-direction:column; gap:32px; padding-top:10px }
+.ss-page .ss-floating { display:none }
+@media(min-width:1300px) {
+  .ss-page .ss-floating { display:flex; position:absolute; top:266px; right:-36px; border-radius:50%; box-shadow:0 14px 24px #3d30363b }
+  .ss-page .ss-floating + .ss-floating { right:auto; left:-40px; top:574px }
+  .ss-page .ss-floating:hover { transform:translateY(-4px) }
+}
+@media(max-height:890px) {
+  .ss-left,.ss-right { position:static }
+}
+.ss-page .ss-me { flex-direction:column; gap:3px; font-size:16px; text-align:center; overflow-wrap:anywhere }
+.ss-portrait { display:flex; align-items:center; margin-bottom:11px }
+.ss-portrait img { width:88px; border-radius:50%; margin-right:-16px; transform:rotate(-12deg); box-shadow:-18px 39px 0 -38px #5edcc8 }
+.ss-left nav { display:grid; gap:7px }
+.ss-left nav button:not(.MuiButtonBase-root) { border-radius:16px; padding:0 16px; min-height:47px; gap:12px }
+.ss-left nav button:hover,.ss-actions > :hover { background:var(--soft) }
+.ss-left nav button[aria-pressed=true],:is(.ss-page,.ss-panel) button.ss-pill {
+  background:var(--ink); color:var(--paper);
+}
+.ss-left nav b { border-radius:50%; min-width:24px; line-height:24px; margin-left:auto; background:var(--ink); color:var(--paper); font-size:12px }
+.ss-page button.ss-promo { display:flex; position:relative; flex-direction:column; margin-top:clamp(12px,5vh,78px);
+  border:2px dashed var(--blue); padding:36px 4px; border-radius:24px; gap:4px }
+.ss-promo img { width:80px; margin-bottom:16px; border-radius:22px; box-shadow:0 12px 30px #755cee35 }
+.ss-promo .MuiAvatar-root { position:absolute; box-shadow:0 8px 15px #201e3230 }
+.ss-promo .MuiAvatar-root:nth-child(2) { left:17%; top:20px }
+.ss-promo .MuiAvatar-root:nth-child(3) { right:-7px; top:-8px }
+.ss-promo .MuiAvatar-root:nth-child(4) { right:19%; top:91px }
+.ss-center { display:flex; flex-direction:column; gap:14px; min-width:0; min-height:800px }
+.ss-heading { display:flex; align-items:center; gap:clamp(10px,1.3vw,21px); min-height:46px }
+.ss-heading h1 { margin-right:auto }
+.ss-heading button:not(.MuiButtonBase-root) { color:var(--muted); font-size:14px; font-weight:400 }
+.ss-heading button[aria-pressed=true] { color:var(--ink); font-weight:700 }
+.ss-card,.ss-empty { border-radius:21px; padding:26px 27px 14px; background:var(--blue); overflow-wrap:anywhere }
+.ss-card:nth-of-type(3n+2) { background:var(--cream) }
+.ss-card:nth-of-type(3n) { background:var(--mint) }
+.ss-row,.ss-controls,.ss-comments form,.ss-panel form { display:flex; align-items:center; justify-content:space-between; gap:10px }
+:is(.ss-page,.ss-panel) .ss-person { gap:13px; min-width:0; text-align:left; font-weight:700; overflow-wrap:anywhere }
+.ss-person small { font-size:11px; margin-top:3px }
+.ss-card button.ss-round { border-radius:50%; width:44px; height:44px; border:1px solid var(--line); justify-content:center; flex-shrink:0 }
+.ss-card p { white-space:pre-wrap; margin:15px 4px 16px; font-size:16px; font-weight:500; line-height:1.65 }
+.ss-gallery { display:grid; grid-template-columns:1fr 1fr 2fr; grid-template-rows:minmax(0,1fr); gap:5px; height:clamp(210px,17vw,300px) }
+.ss-gallery.count-1 { grid-template-columns:1fr }
+.ss-gallery.count-2 { grid-template-columns:1fr 1fr }
+.ss-gallery button:not(.MuiButtonBase-root),.ss-stories button:not(.MuiButtonBase-root) { overflow:hidden; border-radius:18px; min-width:0; min-height:0 }
+.ss-gallery img,.ss-stories button > img { height:100%; width:100%; object-fit:cover; transition:transform .25s }
+.ss-gallery button:hover img,.ss-stories button:hover > img { transform:scale(1.045) }
+.ss-large { display:block; max-width:100%; max-height:65vh; margin:16px auto; border-radius:14px }
+.ss-card footer { display:flex; align-items:center; gap:18px; margin-top:12px; color:var(--muted) }
+.ss-card footer button { font-weight:500; gap:6px; min-height:32px }
+.ss-card footer svg,.ss-controls svg { font-size:19px }
+.ss-card .liked,.ss-card footer [aria-pressed=true] { color:#e14979 }
+.ss-reactions { margin-left:auto; position:relative }
+.ss-reactions > div { position:absolute; bottom:110%; right:0; background:white; border-radius:40px; box-shadow:0 4px 20px #15132822; display:flex; padding:2px 10px; gap:7px; font-size:18px }
+.ss-reactions > div button:hover { transform:scale(1.3) }
+.ss-reactions > button:not(.MuiButtonBase-root) { background:#ff88a7; border-radius:30px; padding:4px 13px; color:#36101d; font-weight:700; font-size:13px }
+.ss-comments { border-top:1px solid var(--line); margin-top:10px; padding:12px 0 4px }
+.ss-comments p { margin:4px 0 10px; font-size:14px }
+.ss-comments input,.ss-panel input,.ss-page .ss-search { width:100%; min-width:0; border-radius:24px; padding:12px 16px; border:1px solid var(--line); background:var(--paper); color:inherit; font:inherit }
+.ss-empty { padding:50px 16px; text-align:center; margin-bottom:20px }
+.ss-empty h2 { margin:8px 0 }
+.ss-empty p { margin:0 }
+.ss-page .ss-compose {
+  margin-top:auto; padding:22px 26px; position:sticky; bottom:10px; z-index:2;
+  border-radius:21px; background:var(--soft); box-shadow:0 10px 28px #17102016;
+}
+.ss-input { display:flex; gap:11px; align-items:center; border-radius:24px; background:var(--paper); padding:4px 10px 4px 4px }
+.ss-input textarea { resize:vertical; min-width:0; flex:1; font:inherit; font-size:15px; border:0; background:transparent; color:inherit; max-height:130px; field-sizing:content }
+.ss-input button { color:var(--muted) }
+.ss-controls { margin-top:12px; justify-content:flex-start; gap:26px }
+.ss-controls span { display:flex; gap:7px; align-items:center }
+:is(.ss-page,.ss-panel) button.ss-pill { border-radius:30px; padding:9px 18px; justify-content:center; flex-shrink:0 }
+.ss-controls button.ss-pill { margin-left:auto; min-width:98px; min-height:40px }
+.ss-previews { display:flex; gap:12px }
+.ss-previews img { width:50px; height:50px; border-radius:8px; object-fit:cover; margin-bottom:10px }
+.ss-right { gap:44px }
+.ss-stories,.ss-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.ss-stories button:not(.MuiButtonBase-root) { position:relative; aspect-ratio:2/3; background:var(--blue); justify-content:center }
+.ss-stories button > span { position:absolute; display:flex; align-items:center; bottom:5px; left:4px; right:4px; background:white; color:#16161a; font-size:11px; padding:3px; gap:5px; border-radius:20px; overflow:hidden; white-space:nowrap }
+.ss-stories .ss-add { flex-direction:column; font-size:24px }
+.ss-add strong { font-size:11px }
+.ss-right .ss-row,.ss-panel .ss-row { margin:14px 0 }
+.ss-right button.ss-pill { font-size:11px; padding:7px 10px }
+.ss-right .ss-person { gap:10px }
+.ss-page .ss-more { color:var(--muted); font-weight:400; margin-top:6px; display:block }
+.ss-topics button:not(.MuiButtonBase-root) { aspect-ratio:1; justify-content:center; flex-direction:column; background:#e0ecff; color:#101014; border-radius:32% 44% 32% 42% }
+.ss-topics span { font-size:25px; line-height:1 }
+.ss-topics button:nth-child(2) { background:#ff8dac; border-radius:50%; outline:1px solid #ffffff99; outline-offset:-6px }
+.ss-topics button:nth-child(3) { background:radial-gradient(ellipse at 30% 10%,#fff4e0,#eac999); border-radius:50% }
+.ss-topics button:nth-child(4) { background:#c59bff; border-radius:18px }
+.ss-actions { display:grid; gap:18px }
+.ss-chat { height:40vh; overflow:auto; margin:12px 0 }
+.ss-chat p { width:fit-content; max-width:85%; overflow-wrap:anywhere; background:var(--soft); border-radius:14px; padding:8px 14px }
+.ss-chat .mine { margin-left:auto; background:var(--blue) }
+@media(max-width:1150px) {
+  .ss-page { padding:22px }
+  .ss-shell { grid-template-columns:180px minmax(0,1fr) 200px; gap:20px; padding:22px }
+  .ss-card,.ss-page .ss-compose { padding:18px }
+  .ss-right .ss-person { font-size:13px; gap:6px }
+  .ss-right h2 { font-size:21px }
+}
+@media(max-width:965px) {
+  .ss-shell { grid-template-columns:minmax(0,1fr) 205px; border-radius:28px }
+  .ss-left { grid-column:1/-1; position:static; gap:12px; padding:0 }
+  .ss-page .ss-me { flex-direction:row; gap:10px }
+  .ss-portrait,.ss-portrait img { margin:0 }
+  .ss-portrait img,.ss-portrait .MuiAvatar-root { width:38px; height:38px; font-size:16px }
+  .ss-portrait img { margin-right:-7px }
+  .ss-left nav { grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px }
+  .ss-left nav button:not(.MuiButtonBase-root) { flex-direction:column; justify-content:center; min-height:50px; font-size:11px; padding:0; gap:3px }
+  .ss-left nav b { display:none }
+  .ss-page button.ss-promo { display:none }
+}
+@media(max-width:750px) {
+  .ss-page { padding:0; background:var(--paper) }
+  .ss-shell { display:flex; flex-direction:column; align-items:stretch; border-radius:0; padding:14px; gap:16px; box-shadow:none }
+  .ss-right { display:contents }
+  .ss-right section:first-child { order:-1; display:flex; align-items:center; gap:15px }
+  .ss-left { order:-2 }
+  .ss-stories { grid-template-columns:repeat(2,minmax(0,110px)); flex:1 }
+  .ss-stories button:not(.MuiButtonBase-root) { aspect-ratio:1.25; width:100% }
+  .ss-page h2 { font-size:19px; margin:0 0 12px }
+  .ss-right section:first-child h2 { margin:0 }
+  .ss-center { min-height:0; gap:10px }
+  .ss-heading { min-height:34px }
+  .ss-heading h1 { font-size:21px }
+  .ss-page .ss-compose { bottom:5px; padding:12px }
+  .ss-card { padding:16px 14px 12px }
+  .ss-card p { font-size:15px; margin:12px 0 }
+  .ss-gallery { height:clamp(165px,55vw,300px) }
+  .ss-card footer { gap:14px }
+  .ss-card footer button span { display:none }
+  .ss-controls { gap:14px; font-size:13px }
+  .ss-controls button.ss-pill { min-width:68px }
+  .ss-right .ss-topics { grid-template-columns:repeat(4,1fr); gap:6px; font-size:12px }
+  .ss-me small { display:none }
+}
+@media(max-width:400px) {
+  .ss-heading button:not(.MuiButtonBase-root) { font-size:12px }
+  .ss-heading { gap:7px; flex-wrap:wrap }
+  .ss-card footer { gap:9px; font-size:13px }
+  .ss-controls { gap:9px }
+  .ss-controls span { gap:3px }
+  .ss-right .ss-topics { grid-template-columns:repeat(2,1fr) }
+}
+@media(max-width:450px) {
+  .ss-left nav button:not(.MuiButtonBase-root) { min-height:42px }
+  .ss-left nav button span { display:none }
+}

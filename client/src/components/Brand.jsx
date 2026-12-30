@@ -1,0 +1,3 @@
+export default function Brand() {
+  return <span className="brand"><img src="/mark.svg" alt="" width="38" />SocialSphere</span>;
+}
