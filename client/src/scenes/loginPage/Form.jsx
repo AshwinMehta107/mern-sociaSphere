@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Alert, Box, Button, IconButton, InputAdornment, TextField, Typography } from "@mui/material";
-import { ArrowForwardRounded, MailOutlineRounded, LockOutlined, VisibilityOutlined, VisibilityOffOutlined, AddAPhotoOutlined } from "@mui/icons-material";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
+import MailOutlineRounded from "@mui/icons-material/MailOutlineRounded";
+import LockOutlined from "@mui/icons-material/LockOutlined";
+import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlined from "@mui/icons-material/VisibilityOffOutlined";
+import AddAPhotoOutlined from "@mui/icons-material/AddAPhotoOutlined";
 import { Formik } from "formik";
 import * as yup from "yup";
 import { useNavigate } from "react-router-dom";
