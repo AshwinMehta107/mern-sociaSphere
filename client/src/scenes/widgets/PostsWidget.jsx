@@ -1,3 +1,4 @@
+import { api } from "api";
 import SearchRounded from "@mui/icons-material/SearchRounded";
 import { Alert, Box, InputAdornment, Tab, Tabs, TextField, Typography } from "@mui/material";
 import WidgetWrapper from "components/WidgetWrapper";
@@ -22,7 +23,7 @@ export default function PostsWidget({ userId, isProfile = false }) {
     const path = isProfile ? "/posts/" + userId + "/posts" : "/posts";
     async function loadPosts() {
       try {
-        const response = await fetch("http://localhost:3001" + path, {
+        const response = await fetch(api + path, {
           headers: { Authorization: "Bearer " + token },
           signal: controller.signal,
         });

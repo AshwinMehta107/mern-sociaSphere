@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { storeImage } from "../middleware/images.js";
 
 /* REGISTER USER */
 export const register = async (req, res) => {
@@ -10,8 +11,6 @@ export const register = async (req, res) => {
       lastName,
       email,
       password,
-      picturePath,
-      friends,
       location,
       occupation,
     } = req.body;
@@ -24,13 +23,17 @@ export const register = async (req, res) => {
       lastName,
       email,
       password: passwordHash,
-      picturePath,
-      friends,
+      friends: [],
       location,
       occupation,
       viewedProfile: Math.floor(Math.random() * 10000),
       impressions: Math.floor(Math.random() * 10000),
     });
+    await newUser.validate();
+    if (await User.exists({ email: newUser.email })) {
+      return res.status(409).json({ msg: "This email is already registered." });
+    }
+    if (req.file) newUser.picturePath = await storeImage(req.file);
     const savedUser = await newUser.save();
     res.status(201).json({ id: savedUser._id });
   } catch (err) {

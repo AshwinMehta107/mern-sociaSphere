@@ -1,3 +1,4 @@
+import { api, uploadLimit } from "api";
 import { useState } from "react";
 import { Alert, Box, Button, IconButton, InputAdornment, TextField, Typography } from "@mui/material";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
@@ -58,10 +59,9 @@ const Form = () => {
     for (let value in values) {
       formData.append(value, values[value]);
     }
-    formData.append("picturePath", values.picture.name);
 
     const savedUserResponse = await fetch(
-      "http://localhost:3001/auth/register",
+      `${api}/auth/register`,
       {
         method: "POST",
         body: formData,
@@ -79,7 +79,7 @@ const Form = () => {
   };
 
   const login = async (values, onSubmitProps) => {
-    const loggedInResponse = await fetch("http://localhost:3001/auth/login", {
+    const loggedInResponse = await fetch(`${api}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
@@ -148,7 +148,7 @@ const Form = () => {
               {field("password", "Password", isLogin ? "Enter your password" : "Choose a password",
                 isLogin ? "current-password" : "new-password", <LockOutlined fontSize="small"/>)}
               {isRegister && <div className="field">
-                <Dropzone accept={{ "image/jpeg": [], "image/png": [] }} multiple={false}
+                <Dropzone accept={{ "image/jpeg": [], "image/png": [] }} multiple={false} maxSize={uploadLimit}
                   onDrop={files => setFieldValue("picture", files[0] || null)}>
                   {({ getRootProps, getInputProps }) => (
                     <Box {...getRootProps()} className="upload" color="primary.main" bgcolor="primary.light">
@@ -158,7 +158,7 @@ const Form = () => {
                     </Box>
                   )}
                 </Dropzone>
-                {touched.picture && errors.picture && <Typography color="error">Please add a JPG or PNG photo.</Typography>}
+                {touched.picture && errors.picture && <Typography color="error">Please add a JPG or PNG photo{Number.isFinite(uploadLimit) && " up to 4 MB"}.</Typography>}
               </div>}
             </div>
             {status && <Alert severity="error" sx={{ mt: 2 }}>{status}</Alert>}

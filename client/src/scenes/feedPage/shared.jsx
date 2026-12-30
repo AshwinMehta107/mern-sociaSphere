@@ -1,7 +1,8 @@
+import { api } from "api";
 import { Avatar } from "@mui/material";
 import { Link } from "react-router-dom";
 
-export const api = "http://localhost:3001";
+
 export const asset = path => path ? api + "/assets/" + encodeURIComponent(path) : undefined;
 export const fullName = user => [user.firstName, user.lastName].join(" ");
 export const topics = ["UI/UX", "Music", "Cooking", "Hiking"];

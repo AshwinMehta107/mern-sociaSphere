@@ -1,3 +1,4 @@
+import { api } from "api";
 import PersonAddOutlined from "@mui/icons-material/PersonAddOutlined";
 import PersonRemoveOutlined from "@mui/icons-material/PersonRemoveOutlined";
 import { Box, IconButton, Typography, useTheme } from "@mui/material";
@@ -24,7 +25,7 @@ const Friend = ({ friendId, name, subtitle, userPicturePath }) => {
 
   const patchFriend = async () => {
     const response = await fetch(
-      `http://localhost:3001/users/${_id}/${friendId}`,
+      `${api}/users/${_id}/${friendId}`,
       {
         method: "PATCH",
         headers: {

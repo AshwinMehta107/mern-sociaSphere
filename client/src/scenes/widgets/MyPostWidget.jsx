@@ -1,3 +1,4 @@
+import { api, uploadLimit } from "api";
 import EditOutlined from "@mui/icons-material/EditOutlined";
 import DeleteOutlined from "@mui/icons-material/DeleteOutlined";
 import ImageOutlined from "@mui/icons-material/ImageOutlined";
@@ -37,7 +38,7 @@ const MyPostWidget = ({ picturePath }) => {
       formData.append("picturePath", image.name);
     }
 
-    const response = await fetch(`http://localhost:3001/posts`, {
+    const response = await fetch(`${api}/posts`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}` },
       body: formData,
@@ -75,6 +76,7 @@ const MyPostWidget = ({ picturePath }) => {
           <Dropzone
             accept={{ "image/jpeg": [], "image/png": [] }}
             multiple={false}
+            maxSize={uploadLimit}
             onDrop={(acceptedFiles) => setImage(acceptedFiles[0])}
           >
             {({ getRootProps, getInputProps }) => (
@@ -88,7 +90,7 @@ const MyPostWidget = ({ picturePath }) => {
                 >
                   <input {...getInputProps()} />
                   {!image ? (
-                    <p>Add Image Here</p>
+                    <p>Add Image Here{Number.isFinite(uploadLimit) && " (up to 4 MB)"}</p>
                   ) : (
                     <FlexBetween>
                       <Typography>{image.name}</Typography>

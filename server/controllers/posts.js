@@ -1,14 +1,17 @@
 import Post from "../models/Post.js";
 import User from "../models/User.js";
+import { storeImage } from "../middleware/images.js";
 
 /* CREATE */
 export const createPost = async (req, res) => {
   try {
     const userId = req.user.id;
     const description = String(req.body.description || "").trim();
-    const pictures = req.files.map(file => file.filename);
-    if (!description && !pictures.length) return res.sendStatus(400);
+    const files = req.files || [];
+    if (!description && !files.length) return res.sendStatus(400);
     const user = await User.findById(userId);
+    if (!user) return res.sendStatus(404);
+    const pictures = await Promise.all(files.map(storeImage));
     const newPost = new Post({
       userId,
       firstName: user.firstName,

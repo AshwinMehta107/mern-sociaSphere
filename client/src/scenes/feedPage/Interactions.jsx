@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { uploadLimit } from "api";
 import Heart from "@mui/icons-material/FavoriteRounded";
 import Comment from "@mui/icons-material/ChatRounded";
 import Bookmark from "@mui/icons-material/BookmarkRounded";
@@ -124,8 +125,9 @@ export function Composer({ user, topic, call, fail, onPosted }) {
       <input hidden type="file" ref={input} id="ss-files" accept="image/png,image/jpeg" multiple onChange={e => {
         const next = [...files, ...e.target.files];
         e.target.value = "";
-        if (next.length > 3 || next.some(f => !["image/jpeg", "image/png"].includes(f.type) || f.size > 8388608)) {
-          setError("Choose up to 3 PNG or JPEG photos, 8 MB each."); return;
+        if (next.length > 3 || next.reduce((total, f) => total + f.size, 0) > uploadLimit ||
+            next.some(f => !["image/jpeg", "image/png"].includes(f.type) || f.size > 8388608)) {
+          setError("Choose up to 3 PNG or JPEG photos, " + (Number.isFinite(uploadLimit) ? "4 MB total." : "8 MB each.")); return;
         }
         setFiles(next); setError("");
       }}/>
